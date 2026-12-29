@@ -2,6 +2,18 @@
   "name": "@pirulug/feather-icons",
   "version": "0.0.1",
   "description": "Simply beautiful open source icons",
+  "keywords": [
+    "feather",
+    "icons",
+    "svg",
+    "svg-icons",
+    "feather-icons",
+    "typescript"
+  ],
+  "homepage": "https://github.com/pirulug/feather-icons#readme",
+  "bugs": {
+    "url": "https://github.com/pirulug/feather-icons/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/pirulug/feather-icons.git"
@@ -14,10 +26,14 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "setup": "npm install && npm run build && npm run typecheck && npm run test:coverage && npm run lint",
     "start": "webpack serve --config-name development",
     "build": "webpack && tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build && npm run typecheck && npm test && npm run lint",
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "test:watch": "jest --watch",
