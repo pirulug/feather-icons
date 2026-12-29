@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.2] - 2026-12-29
+
+### Added
+
+- 42 new modern icons in `icons/new/` (329 total icons):
+  - **AI**: `openai`, `claude`, `gemini`, `deepseek`, `grok`, `perplexity`, `copilot`, `ollama`, `sparkles`, `bot`, `brain`, `wand`.
+  - **Social & Messaging**: `x-twitter`, `whatsapp`, `telegram`, `discord`, `tiktok`, `threads`, `bluesky`, `spotify`, `reddit`.
+  - **Dev & Cloud**: `html`, `css`, `js`, `typescript`, `react`, `nextjs`, `python`, `docker`, `vercel`, `supabase`, `npm`, `vscode`.
+  - **Modern UI**: `qr-code`, `fingerprint`, `wallet`, `rocket`, `bug`, `flame`, `crown`, `gem`, `gamepad`.
+- Interactive icon gallery demo (`demo/index.html`, `demo/css/app.css`, `demo/js/app.js`) with search by name/tags, live size/stroke/color controls, dark mode, click-to-copy, and a **New icons** section.
+- Automatic loading of `icons/new/*.svg` in `webpack.config.js`.
+- npm publishing metadata (`publishConfig`, `prepublishOnly`, `keywords`, `homepage`, `bugs`) in `package.json`.
+
 ## [0.0.1] - 2026-12-29
 
 ### Added

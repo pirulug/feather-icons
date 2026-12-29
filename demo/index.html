@@ -1,18 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
-    <title>Feather</title>
+    <title>@pirulug/feather-icons — Demo</title>
+    <link rel="stylesheet" href="css/app.css" />
   </head>
   <body>
-    <i data-feather="eye"></i>
-    <i data-feather="heart"></i>
-    <i data-feather="feather"></i>
+    <header class="header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-icon" data-feather="feather"></span>
+          <div>
+            <h1>@pirulug/feather-icons</h1>
+            <p class="subtitle">
+              <span id="icon-count">0</span> iconos SVG • Haz clic en un icono para copiar su código HTML (Shift + clic para copiar el SVG)
+            </p>
+          </div>
+        </div>
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Cambiar tema"
+          title="Cambiar tema"
+        >
+          <span data-feather="moon"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="toolbar" aria-label="Filtros y controles">
+        <div class="search-box">
+          <span class="search-icon" data-feather="search"></span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Buscar iconos por nombre o etiqueta... (presiona /)"
+            autocomplete="off"
+            aria-label="Buscar iconos"
+          />
+          <button
+            id="search-clear"
+            class="clear-btn"
+            type="button"
+            aria-label="Limpiar búsqueda"
+            hidden
+          >
+            <span data-feather="x"></span>
+          </button>
+        </div>
+
+        <div class="controls">
+          <label class="control">
+            <span>Tamaño <strong id="size-value">24px</strong></span>
+            <input id="size-input" type="range" min="16" max="48" step="2" value="24" />
+          </label>
+
+          <label class="control">
+            <span>Grosor <strong id="stroke-value">2</strong></span>
+            <input id="stroke-input" type="range" min="1" max="3" step="0.25" value="2" />
+          </label>
+
+          <label class="control control-color">
+            <span>Color</span>
+            <input id="color-input" type="color" value="#111827" aria-label="Color del icono" />
+          </label>
+
+          <button id="reset-btn" class="reset-btn" type="button" title="Restablecer controles">
+            <span data-feather="rotate-ccw"></span>
+            <span>Reset</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="new-section" class="icon-section" aria-labelledby="new-heading">
+        <div class="section-header">
+          <h2 id="new-heading">
+            Nuevos iconos
+            <span class="badge-new">NEW</span>
+          </h2>
+          <span id="new-count" class="section-count">0</span>
+        </div>
+        <div id="new-icons-grid" class="icons-grid"></div>
+        <p id="new-empty" class="new-empty" hidden>
+          Aún no hay iconos nuevos registrados. Agrega sus nombres en <code>NEW_ICONS</code> dentro de <code>demo/js/app.js</code>.
+        </p>
+      </section>
+
+      <section class="icon-section" aria-labelledby="all-heading">
+        <div class="section-header">
+          <h2 id="all-heading">Todos los iconos</h2>
+          <span id="all-count" class="section-count">0</span>
+        </div>
+        <div id="icons-grid" class="icons-grid" aria-live="polite"></div>
+      </section>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <span class="empty-icon" data-feather="frown"></span>
+        <p>No se encontraron iconos para <strong id="empty-query"></strong>.</p>
+      </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script src="../dist/feather.js"></script>
-    <script>
-      feather.replace();
-    </script>
+    <script src="js/app.js"></script>
   </body>
 </html>

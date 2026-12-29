@@ -14,6 +14,7 @@ const BANNER = [
 ].join('\n');
 
 const ICONS_DIR = path.resolve(__dirname, 'icons');
+const NEW_ICONS_DIR = path.resolve(ICONS_DIR, 'new');
 const DIST_DIR = path.resolve(__dirname, 'dist');
 const DIST_ICONS_DIR = path.resolve(DIST_DIR, 'icons');
 const ICONS_JSON_FILE = path.resolve(DIST_DIR, 'icons.json');
@@ -27,16 +28,28 @@ function getSvgContents(svg) {
     .trim();
 }
 
-function buildIconsObject() {
+function collectSvgFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
   return fs
-    .readdirSync(ICONS_DIR)
+    .readdirSync(dir)
     .filter(file => path.extname(file) === '.svg')
-    .reduce((icons, svgFile) => {
-      const name = path.basename(svgFile, '.svg');
-      const svg = fs.readFileSync(path.join(ICONS_DIR, svgFile), 'utf8');
-      icons[name] = getSvgContents(svg);
-      return icons;
-    }, {});
+    .map(file => ({
+      name: path.basename(file, '.svg'),
+      filePath: path.join(dir, file),
+    }));
+}
+
+function buildIconsObject() {
+  const entries = [
+    ...collectSvgFiles(ICONS_DIR),
+    ...collectSvgFiles(NEW_ICONS_DIR),
+  ];
+
+  return entries.reduce((icons, { name, filePath }) => {
+    const svg = fs.readFileSync(filePath, 'utf8');
+    icons[name] = getSvgContents(svg);
+    return icons;
+  }, {});
 }
 
 function buildSpriteString(icons) {
